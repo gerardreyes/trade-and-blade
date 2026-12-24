@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Trade &amp; Blade</title>
+<meta name="claude:search" content="Trade & Blade is a 3D life and adventure role-playing game with a chunky cartoon look. The player gathers ore, wood and fish, makes gear and food, and fights monsters, with nine jobs on one character that switch by themselves as they act. Also: crafting RPG, job system game, cozy action RPG, life sim like Fantasy Life. Plays with touch or keyboard.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;700;900&display=swap">
+<style>
+:root{--deep:#0f4a4a;--deep2:#0b3838;--line:#1d6a66;--ink:#f4fffb;--soft:#a9d8cf;--red:#f2553d;--sun:#ffd23f;--dark:#2a1c33;color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#3fb4e8;color:var(--ink);font:500 15px/1.35 Grandstander,'Trebuchet MS',system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+button,input{font:inherit;color:inherit}button{border:0;cursor:pointer;touch-action:none}button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+canvas{display:block}#view,#over{position:fixed;inset:0;width:100%;height:100%}#over{pointer-events:none}
+svg{display:block;width:100%;height:100%}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="view"></canvas><canvas id="over"></canvas>
+<style>
+#hud{position:fixed;inset:0;pointer-events:none;padding:10px 12px}#hud button{pointer-events:auto}
+#card{position:absolute;left:12px;top:10px;display:grid;grid-template-columns:52px 150px;gap:2px 9px;align-items:center;text-shadow:0 2px 0 rgba(20,14,30,.55)}
+#badge{grid-row:1/4;width:52px;height:52px;border-radius:16px;padding:7px;border:3px solid #fff;box-shadow:0 3px 0 rgba(20,14,30,.45)}
+#jobn{font-weight:900;font-size:16px;line-height:1;white-space:nowrap}
+.bar{height:10px;border-radius:6px;background:rgba(20,14,30,.55);border:2px solid var(--dark);overflow:hidden}.bar i{display:block;height:100%;width:100%;transform-origin:0 50%}
+#hp{height:14px}#hp i{background:var(--red)}#en i{background:var(--sun)}#xp{position:absolute;left:12px;top:67px;width:52px;height:8px}#xp i{background:#6fe3d6}
+#goal{position:absolute;left:12px;top:82px;max-width:228px;text-align:left;background:rgba(11,56,56,.82);border-radius:12px;padding:7px 11px;font-size:14px;line-height:1.2}#goal b{color:var(--sun);font-weight:700}
+#top{position:absolute;right:12px;top:10px;display:flex;gap:8px;align-items:flex-start}#top button{width:46px;height:46px;border-radius:14px;background:var(--deep);border:3px solid var(--dark);padding:6px;position:relative}
+#top .dot::after{content:'';position:absolute;right:-5px;top:-5px;width:14px;height:14px;border-radius:9px;background:var(--red);border:2px solid #fff}
+#map{width:104px;height:104px;border-radius:52px;border:4px solid var(--dark);background:#7cc653}
+#purse{position:absolute;right:12px;top:118px;width:104px;display:flex;justify-content:center;gap:4px;align-items:center;font-weight:900;text-shadow:0 2px 0 rgba(20,14,30,.6)}#purse span{width:20px;height:20px}
+#pad{position:absolute;right:14px;bottom:14px;width:236px;height:206px}#pad button{position:absolute;border-radius:50%;border:4px solid var(--dark);box-shadow:0 4px 0 rgba(20,14,30,.4);display:grid;place-items:center;color:#fff;font-weight:900}
+#pad button.on{transform:translateY(3px);box-shadow:none;filter:brightness(1.15)}
+#act{right:0;bottom:0;width:104px;height:104px;background:var(--red);padding:14px 14px 8px;align-content:center}#act svg{height:52px}#act span{font-size:15px;line-height:1;white-space:nowrap}
+#act.warm{box-shadow:0 0 0 6px #ffb03a,0 4px 0 6px rgba(20,14,30,.4)!important}#act.hot{box-shadow:0 0 0 9px var(--sun),0 4px 0 9px rgba(20,14,30,.4)!important}
+.sk{width:62px;height:62px;background:#3d5fc4;padding:10px}#s0{right:112px;bottom:6px}#s1{right:96px;bottom:76px}#dodge{right:22px;bottom:114px;width:60px;height:60px;background:#22877f;padding:12px}
+#eat{right:180px;bottom:4px;width:52px;height:52px;background:#fff;padding:5px}#eat em{position:absolute;right:-6px;top:-6px;min-width:22px;border-radius:11px;background:var(--dark);font-style:normal;font-size:13px;line-height:20px;padding:0 5px}#swap{right:166px;bottom:66px;width:50px;height:50px;background:var(--deep);padding:8px}
+.cd{position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(20,14,30,.72) var(--k,0%),transparent 0);display:grid;place-items:center;font-size:18px}.low{filter:grayscale(.8) brightness(.75)}
+#stick{position:fixed;width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.16);border:4px solid rgba(255,255,255,.5);pointer-events:none;transform:translate(-50%,-50%)}#stick i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:#fff;opacity:.88}
+#boss{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:min(420px,30vw);text-align:center;font-weight:900;text-shadow:0 2px 0 rgba(20,14,30,.6)}#boss .bar{height:15px}#boss i{background:#e0402c}
+#got{position:absolute;left:12px;top:134px;display:grid;gap:5px;justify-items:start}#got div{display:flex;align-items:center;gap:7px;background:rgba(11,56,56,.88);border-radius:20px;padding:3px 14px 3px 6px;font-weight:700;animation:pop .25s}#got div span{width:28px;height:28px}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+#ban{position:absolute;left:0;right:0;top:19%;text-align:center;font-weight:900;font-size:clamp(25px,4.200vw,44px);line-height:1.05;padding:0 20px;-webkit-text-stroke:7px var(--dark);paint-order:stroke fill;animation:pop .3s}#ban small{display:block;font-size:17px;-webkit-text-stroke:5px var(--dark);margin-top:4px}
+#fish{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:min(330px,44vw);background:rgba(11,56,56,.9);border-radius:18px;padding:10px 14px;text-align:center;font-weight:900;font-size:18px}#fish .bar{height:16px;margin:3px 0 7px}#fp{background:#6fe3d6}#ft{background:var(--sun)}#fish small{display:flex;justify-content:space-between;font-weight:700;font-size:13px}
+#fish.run{background:#a3261a}
+@media(max-width:560px){#goal{max-width:200px}#fish{bottom:236px;width:300px}#boss{top:172px;width:260px}#got{top:140px}#map{width:88px;height:88px}#purse{width:88px;top:148px}#top{gap:5px}#top button{width:42px;height:42px}#card{grid-template-columns:52px 104px}}
+@media(max-width:560px) and (min-height:500px){#top{flex-direction:row-reverse;flex-wrap:wrap;width:150px;justify-content:flex-start}}
+</style>
+<div id="hud" hidden>
+  <div id="card"><div id="badge"></div><div id="jobn"></div><div class="bar" id="hp"><i></i></div><div class="bar" id="en"><i></i></div></div>
+  <div class="bar" id="xp"><i></i></div><div id="goal"></div>
+  <div id="boss" hidden><span></span><div class="bar"><i></i></div></div>
+  <div id="top"><button id="bset" aria-label="Settings"></button><button id="bjob" aria-label="Jobs"></button><button id="bbag" aria-label="Bag"></button><canvas id="map" width="208" height="208"></canvas></div>
+  <div id="purse"><span></span><b></b></div>
+  <div id="got"></div>
+  <div id="fish" hidden><div id="fmsg"></div><small>Catch</small><div class="bar"><i id="fp"></i></div><small>Line strain</small><div class="bar"><i id="ft"></i></div></div>
+  <div id="pad"><button id="act" aria-label="Action"></button><button class="sk" id="s0"></button><button class="sk" id="s1"></button><button id="dodge" aria-label="Dodge"></button><button id="eat" aria-label="Eat"></button><button id="swap" aria-label="Change fighter"></button></div>
+</div><div id="stick" hidden><i></i></div>
+<style>
+#panel{position:fixed;inset:0;background:rgba(20,14,40,.45);display:grid;place-items:center;padding:8px}
+.sheet{width:min(760px,100%);height:min(500px,100%);background:var(--deep);border:4px solid var(--dark);border-radius:22px;display:flex;flex-direction:column;overflow:hidden}
+.sheet header{display:flex;gap:8px;align-items:center;padding:8px 8px 8px 16px;background:var(--deep2)}.sheet h2{margin:0;font-size:21px;font-weight:900;flex:1;line-height:1.1}.x{width:44px;height:44px;border-radius:13px;background:var(--red);font-weight:900;font-size:20px}
+.body{flex:1;overflow-y:auto;padding:12px;touch-action:pan-y;overscroll-behavior:contain}.body *{touch-action:pan-y}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);flex:1;min-height:0}.two>div{overflow-y:auto;padding:10px;touch-action:pan-y;overscroll-behavior:contain}.two>div *{touch-action:pan-y}.two>div+div{background:#135856}
+.row{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;background:none;border-radius:13px;padding:6px 9px;min-height:54px}.row>span:first-child{width:42px;height:42px}.row.sel{background:#1f7a74}.row.dim{opacity:.5}.row small{color:var(--soft);display:block;font-size:13px}.row b{font-weight:700}
+.cta{background:var(--red);border-radius:15px;font-weight:900;font-size:19px;min-height:50px;padding:8px 20px;border:3px solid var(--dark);color:#fff}.cta:disabled{background:#456;color:#9bb;cursor:default}.alt{background:#1f7a74}.small{min-height:44px;font-size:15px;padding:6px 13px}
+.tabs{display:flex;gap:6px}.tabs button{border-radius:11px;padding:0 13px;min-height:44px;background:#135856;font-weight:700}.tabs .sel{background:var(--sun);color:var(--dark)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:7px}.cell{background:#135856;border-radius:14px;padding:6px 6px 4px;position:relative;text-align:center;border:3px solid transparent;min-height:76px}.cell.sel{border-color:var(--sun)}.cell span{display:block;width:46px;height:46px;margin:auto}.cell b{font-size:14px}.cell i{position:absolute;left:5px;top:3px;font-style:normal;color:var(--sun);font-size:13px;font-weight:900}
+.need{display:flex;align-items:center;gap:8px;padding:3px 0}.need span{width:32px;height:32px}.need b{margin-left:auto}.need.bad b{color:#ffb0a0}.note{color:var(--soft);font-size:14px;margin:6px 0}.warn{color:#ffd0a8}
+.big{width:74px;height:74px;float:left;margin-right:10px}.stepper{display:flex;gap:8px;align-items:center;margin:8px 0;font-weight:900;font-size:19px}.stepper button{width:46px;height:46px;border-radius:13px;background:#1f7a74;font-size:22px;font-weight:900}.stepper b{min-width:34px;text-align:center}
+.jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.job{background:#135856;border-radius:15px;padding:9px;border-left:0;border-top:5px solid var(--c)}.job>div:first-child{display:flex;gap:8px;align-items:center;line-height:1.1}.job>div:first-child span{width:34px;height:34px;flex:none;background:var(--c);border-radius:10px;padding:4px}.job small{color:var(--soft);font-size:13px;display:block}.job .bar{margin:6px 0 5px}.job .bar i{background:var(--c)}.job p{margin:0;font-size:14px}.job .ok{color:var(--sun);font-weight:700}
+#talk{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(620px,calc(100% - 20px));background:var(--deep);border:4px solid var(--dark);border-radius:22px;padding:12px 16px}#talk h3{margin:0 0 2px;color:var(--sun);font-weight:900;font-size:18px}#talk p{margin:0 0 9px;font-size:17px}#talk .q{background:#135856;border-radius:13px;padding:8px 12px;margin-bottom:10px}#talk footer{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#make{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(460px,calc(100% - 24px));text-align:center;background:var(--deep);border:4px solid var(--dark);border-radius:24px;padding:10px 16px 12px}#make canvas{width:100%;margin:6px auto 0}#make b{font-size:19px;font-weight:900}#make small{color:var(--soft);font-size:15px}
+#veil{position:fixed;inset:0;z-index:4}#make{z-index:5}
+@media(max-width:560px){.two{grid-template-columns:1fr;grid-template-rows:1fr 1.15fr}.jobs{grid-template-columns:1fr}.sheet{height:min(640px,100%)}#make{bottom:70px}}
+#title{position:fixed;inset:0;display:flex;align-items:center;padding:14px clamp(14px,4vw,56px);overflow-y:auto;pointer-events:none}#title>div{pointer-events:auto;width:min(430px,56vw)}#title h1{margin:0 0 8px;font-weight:900;font-size:clamp(40px,8.500vw,76px);line-height:.88;-webkit-text-stroke:10px var(--dark);paint-order:stroke fill}#title p{margin:0 0 12px;font-size:17px;font-weight:700;text-shadow:0 2px 0 rgba(20,14,30,.6)}
+#title form{background:rgba(15,74,74,.93);border:4px solid var(--dark);border-radius:20px;padding:12px;display:grid;gap:8px}#title input{background:#fff;color:var(--dark);border-radius:12px;border:0;min-height:44px;padding:4px 13px;font-size:17px;font-weight:700;width:100%;user-select:text;-webkit-user-select:text}
+.sw{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.sw button{width:36px;height:36px;border-radius:12px;border:3px solid var(--dark)}.sw button.sel{outline:3px solid var(--sun)}.sw button.w{width:auto;padding:0 11px;background:#1f7a74;font-weight:700;font-size:14px}.sw label{width:44px;font-weight:700;font-size:14px}
+@media(max-width:560px){#title{align-items:flex-end}#title>div{width:100%}#title h1{font-size:56px;position:fixed;left:18px;top:14px}}
+@media(max-height:430px){#title h1{font-size:44px}#title p{margin-bottom:7px;font-size:15px}#title form{padding:9px;gap:5px}#title{align-items:flex-start;padding-top:8px}.sw button{height:32px}#title .cta{min-height:44px}#title input{min-height:40px}}
+#load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#0f4a4a;font-weight:900;font-size:30px;z-index:9}#load small{display:block;font-size:16px;color:var(--soft)}
+body.ui #pad,body.ui #got,body.ui #ban{display:none}
+#fade{position:fixed;inset:0;background:var(--dark);opacity:0;pointer-events:none;transition:opacity .5s}
+</style>
+<div id="title" hidden><div><h1>Trade<br>& Blade</h1><p>Gather it. Make it. Fight with it.</p><div id="tbody"></div></div></div>
+<div id="talk" hidden></div><div id="panel" hidden></div><div id="veil" hidden></div><div id="make" hidden><b></b> <small></small><canvas width="840" height="180"></canvas></div><div id="fade"></div>
+<div id="load">Trade & Blade<small id="lmsg">Building Hearthwick…</small></div>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script>addEventListener('error',e=>{const l=document.getElementById('lmsg');if(l&&l.isConnected)l.textContent='Could not start: '+(e.message||'a file did not load')+'. Reload to try again.'},true)</script>
+<script type="module" src="./js/game.js"></script>
+</body></html>
