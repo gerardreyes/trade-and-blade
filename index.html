@@ -78,8 +78,9 @@ svg{display:block;width:100%;height:100%}[hidden]{display:none!important}
 #load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#0f4a4a;font-weight:900;font-size:30px;z-index:9}#load small{display:block;font-size:16px;color:var(--soft)}
 body.ui #pad,body.ui #got,body.ui #ban{display:none}
 #fade{position:fixed;inset:0;background:var(--dark);opacity:0;pointer-events:none;transition:opacity .5s}
+#title p.credit{margin:8px 0 0;font-size:14px}@media(max-height:430px) and (orientation:landscape){#title p.credit{position:fixed;right:16px;bottom:8px;margin:0}}
 </style>
-<div id="title" hidden><div><h1>Trade<br>& Blade</h1><p>Gather it. Make it. Fight with it.</p><div id="tbody"></div></div></div>
+<div id="title" hidden><div><h1>Trade<br>& Blade</h1><p>Gather it. Make it. Fight with it.</p><div id="tbody"></div><p class="credit">Made by Talentless Prompt with Claude Opus 5.6</p></div></div>
 <div id="talk" hidden></div><div id="panel" hidden></div><div id="veil" hidden></div><div id="make" hidden><b></b> <small></small><canvas width="840" height="180"></canvas></div><div id="fade"></div>
 <div id="load">Trade & Blade<small id="lmsg">Building Hearthwick…</small></div>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
